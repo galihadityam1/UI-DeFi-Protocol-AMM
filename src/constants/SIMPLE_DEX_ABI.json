@@ -1,0 +1,132 @@
+[
+  {
+    "inputs": [
+      {"name": "amountA", "type": "uint256"},
+      {"name": "amountB", "type": "uint256"}
+    ],
+    "name": "addLiquidity",
+    "outputs": [{"name": "liquidity", "type": "uint256"}],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{"name": "liquidity", "type": "uint256"}],
+    "name": "removeLiquidity",
+    "outputs": [
+      {"name": "amountA", "type": "uint256"},
+      {"name": "amountB", "type": "uint256"}
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {"name": "amountAIn", "type": "uint256"},
+      {"name": "minAmountBOut", "type": "uint256"}
+    ],
+    "name": "swapAforB",
+    "outputs": [{"name": "amountBOut", "type": "uint256"}],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {"name": "amountBIn", "type": "uint256"},
+      {"name": "minAmountAOut", "type": "uint256"}
+    ],
+    "name": "swapBforA",
+    "outputs": [{"name": "amountAOut", "type": "uint256"}],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getPoolInfo",
+    "outputs": [
+      {"name": "reserveA", "type": "uint256"},
+      {"name": "reserveB", "type": "uint256"},
+      {"name": "totalLiquidity", "type": "uint256"},
+      {"name": "price", "type": "uint256"}
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getPrice",
+    "outputs": [{"name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {"name": "amountIn", "type": "uint256"},
+      {"name": "reserveIn", "type": "uint256"},
+      {"name": "reserveOut", "type": "uint256"}
+    ],
+    "name": "getAmountOut",
+    "outputs": [{"name": "", "type": "uint256"}],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "reserveA",
+    "outputs": [{"name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "reserveB",
+    "outputs": [{"name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "FEE_PERCENT",
+    "outputs": [{"name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "FEE_DENOMINATOR",
+    "outputs": [{"name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {"indexed": true, "name": "user", "type": "address"},
+      {"indexed": false, "name": "amountAIn", "type": "uint256"},
+      {"indexed": false, "name": "amountBOut", "type": "uint256"}
+    ],
+    "name": "Swap",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {"indexed": true, "name": "provider", "type": "address"},
+      {"indexed": false, "name": "amountA", "type": "uint256"},
+      {"indexed": false, "name": "amountB", "type": "uint256"},
+      {"indexed": false, "name": "liquidity", "type": "uint256"}
+    ],
+    "name": "LiquidityAdded",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {"indexed": true, "name": "provider", "type": "address"},
+      {"indexed": false, "name": "amountA", "type": "uint256"},
+      {"indexed": false, "name": "amountB", "type": "uint256"},
+      {"indexed": false, "name": "liquidity", "type": "uint256"}
+    ],
+    "name": "LiquidityRemoved",
+    "type": "event"
+  }
+]

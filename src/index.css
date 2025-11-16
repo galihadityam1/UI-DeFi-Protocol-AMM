@@ -1,0 +1,254 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+:root {
+  /* Black-White Gradient Colors */
+  --pure-black: #000000;
+  --dark-black: #0a0a0a;
+  --medium-black: #1a1a1a;
+  --light-black: #2a2a2a;
+  --dark-gray: #3a3a3a;
+  --medium-gray: #6a6a6a;
+  --light-gray: #9a9a9a;
+  --off-white: #f5f5f5;
+  --pure-white: #ffffff;
+
+  /* DeFi specific colors (subtle grayscale versions) */
+  --success-green: #10b981;
+  --success-green-light: rgba(16, 185, 129, 0.15);
+  --warning-yellow: #f59e0b;
+  --warning-yellow-light: rgba(245, 158, 11, 0.15);
+  --error-red: #ef4444;
+  --error-red-light: rgba(239, 68, 68, 0.15);
+
+  /* Derived colors for UI */
+  --white-light: rgba(255, 255, 255, 0.9);
+  --white-medium: rgba(255, 255, 255, 0.6);
+  --white-dark: rgba(255, 255, 255, 0.3);
+  --white-very-dark: rgba(255, 255, 255, 0.1);
+  --black-light: rgba(0, 0, 0, 0.3);
+  --black-medium: rgba(0, 0, 0, 0.5);
+  --black-dark: rgba(0, 0, 0, 0.7);
+
+  /* UI System Colors */
+  --bg-primary: var(--pure-black);
+  --bg-secondary: var(--dark-black);
+  --bg-tertiary: rgba(26, 26, 26, 0.8);
+  --text-primary: var(--pure-white);
+  --text-secondary: var(--off-white);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --border-primary: rgba(255, 255, 255, 0.2);
+  --border-secondary: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--pure-black) 0%, var(--dark-black) 25%, var(--medium-black) 50%, var(--dark-black) 75%, var(--pure-black) 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pure-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--pure-white) 0%, var(--light-gray) 100%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--off-white) 0%, var(--medium-gray) 100%);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(26, 26, 26, 0.5);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Black-White brand gradients */
+.gradient-monad-primary {
+  background: linear-gradient(135deg, var(--pure-white) 0%, var(--light-gray) 50%, var(--medium-gray) 100%);
+}
+
+.gradient-monad-secondary {
+  background: linear-gradient(135deg, var(--dark-black) 0%, var(--medium-black) 50%, var(--pure-black) 100%);
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, var(--success-green) 0%, #059669 100%);
+}
+
+.text-gradient-monad {
+  background: linear-gradient(135deg, var(--pure-white) 0%, var(--off-white) 50%, var(--light-gray) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.1) 40px, rgba(255, 255, 255, 0.03) 80px);
+  background-size: 400px;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-success {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+.pulse-success {
+  animation: pulse-success 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes glow-white {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 30px rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes glow-gray {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.15);
+  }
+}
+
+@keyframes glow-success {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.6), 0 0 30px rgba(16, 185, 129, 0.4);
+  }
+}
+
+.glow-purple {
+  animation: glow-white 2s ease-in-out infinite;
+}
+
+.glow-berry {
+  animation: glow-gray 2s ease-in-out infinite;
+}
+
+.glow-success {
+  animation: glow-success 2s ease-in-out infinite;
+}
+
+/* Button hover effects */
+.btn-primary {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Input styles */
+.input-primary {
+  background: rgba(14, 16, 15, 0.5);
+  border: 1px solid rgba(251, 250, 249, 0.2);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.input-primary:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Loading spinner */
+.spinner {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top: 2px solid var(--pure-white);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Custom number input */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
